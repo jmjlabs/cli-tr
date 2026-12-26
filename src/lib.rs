@@ -14,7 +14,8 @@ pub fn expand_set(spec: &str) -> Result<Vec<char>, String> {
         // POSIX character classes like [:lower:], [:upper:], [:digit:], [:space:]
         if i + 2 < chars.len() && chars[i] == '[' && chars[i + 1] == ':' {
             if let Some(rel_end) = spec[byte_offset(&chars, i)..].find(":]") {
-                let class_name = &spec[byte_offset(&chars, i) + 2..byte_offset(&chars, i) + rel_end];
+                let class_name =
+                    &spec[byte_offset(&chars, i) + 2..byte_offset(&chars, i) + rel_end];
                 match class_name {
                     "lower" => out.extend('a'..='z'),
                     "upper" => out.extend('A'..='Z'),
@@ -79,9 +80,17 @@ fn parse_char(chars: &[char], i: &mut usize) -> char {
 
 #[derive(Debug, Clone)]
 pub enum TrMode {
-    Translate { map: HashMap<char, char>, squeeze: HashSet<char> },
-    Delete { set: HashSet<char>, squeeze: HashSet<char> },
-    SqueezeOnly { set: HashSet<char> },
+    Translate {
+        map: HashMap<char, char>,
+        squeeze: HashSet<char>,
+    },
+    Delete {
+        set: HashSet<char>,
+        squeeze: HashSet<char>,
+    },
+    SqueezeOnly {
+        set: HashSet<char>,
+    },
 }
 
 pub fn build_mode(
@@ -98,11 +107,16 @@ pub fn build_mode(
         } else {
             HashSet::new()
         };
-        return Ok(TrMode::Delete { set: set1.into_iter().collect(), squeeze: sq });
+        return Ok(TrMode::Delete {
+            set: set1.into_iter().collect(),
+            squeeze: sq,
+        });
     }
 
     if squeeze && set2_spec.is_none() {
-        return Ok(TrMode::SqueezeOnly { set: set1.into_iter().collect() });
+        return Ok(TrMode::SqueezeOnly {
+            set: set1.into_iter().collect(),
+        });
     }
 
     let s2 = set2_spec.ok_or("missing SET2 for translation")?;
@@ -116,11 +130,19 @@ pub fn build_mode(
     for (idx, ch) in set1.into_iter().enumerate() {
         map.insert(ch, *set2.get(idx).unwrap_or(&last));
     }
-    let sq = if squeeze { set2.into_iter().collect() } else { HashSet::new() };
+    let sq = if squeeze {
+        set2.into_iter().collect()
+    } else {
+        HashSet::new()
+    };
     Ok(TrMode::Translate { map, squeeze: sq })
 }
 
-pub fn tr_stream<R: Read, W: Write>(mut reader: R, writer: &mut W, mode: &TrMode) -> io::Result<()> {
+pub fn tr_stream<R: Read, W: Write>(
+    mut reader: R,
+    writer: &mut W,
+    mode: &TrMode,
+) -> io::Result<()> {
     let mut input = String::new();
     reader.read_to_string(&mut input)?;
 

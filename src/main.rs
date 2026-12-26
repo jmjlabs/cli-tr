@@ -5,7 +5,11 @@ use clap::Parser;
 use cli_tr::{build_mode, tr_stream};
 
 #[derive(Parser, Debug)]
-#[command(name = "cli-tr", version, about = "Translate, squeeze, or delete characters from stdin")]
+#[command(
+    name = "cli-tr",
+    version,
+    about = "Translate, squeeze, or delete characters from stdin"
+)]
 struct Cli {
     /// Delete characters in SET1, do not translate
     #[arg(short = 'd', long = "delete")]

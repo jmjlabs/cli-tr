@@ -35,8 +35,5 @@ pub fn run_tr(input: &str, set1: &str, set2: &str, delete: bool, squeeze: bool) 
     let mut out = Vec::new();
     let _ = tr_stream(Cursor::new(input.as_bytes()), &mut out, &mode);
     let output = String::from_utf8_lossy(&out);
-    format!(
-        "{\"ok\":true,\"output\":\"{}\"}",
-        escape_json(&output)
-    )
+    format!("{\"ok\":true,\"output\":\"{}\"}", escape_json(&output))
 }
