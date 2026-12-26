@@ -12,31 +12,32 @@ pub fn expand_set(spec: &str) -> Result<Vec<char>, String> {
 
     while i < chars.len() {
         // POSIX character classes like [:lower:], [:upper:], [:digit:], [:space:]
-        if i + 2 < chars.len() && chars[i] == '[' && chars[i + 1] == ':' {
-            if let Some(rel_end) = spec[byte_offset(&chars, i)..].find(":]") {
-                let class_name =
-                    &spec[byte_offset(&chars, i) + 2..byte_offset(&chars, i) + rel_end];
-                match class_name {
-                    "lower" => out.extend('a'..='z'),
-                    "upper" => out.extend('A'..='Z'),
-                    "digit" => out.extend('0'..='9'),
-                    "alpha" => {
-                        out.extend('A'..='Z');
-                        out.extend('a'..='z');
-                    }
-                    "alnum" => {
-                        out.extend('0'..='9');
-                        out.extend('A'..='Z');
-                        out.extend('a'..='z');
-                    }
-                    "space" => out.extend([' ', '\t', '\n', '\r', '\x0b', '\x0c']),
-                    "blank" => out.extend([' ', '\t']),
-                    "punct" => out.extend("!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~".chars()),
-                    other => return Err(format!("unsupported character class: [:{other}:]")),
+        if i + 2 < chars.len()
+            && chars[i] == '['
+            && chars[i + 1] == ':'
+            && let Some(rel_end) = spec[byte_offset(&chars, i)..].find(":]")
+        {
+            let class_name = &spec[byte_offset(&chars, i) + 2..byte_offset(&chars, i) + rel_end];
+            match class_name {
+                "lower" => out.extend('a'..='z'),
+                "upper" => out.extend('A'..='Z'),
+                "digit" => out.extend('0'..='9'),
+                "alpha" => {
+                    out.extend('A'..='Z');
+                    out.extend('a'..='z');
                 }
-                i += class_name.chars().count() + 4;
-                continue;
+                "alnum" => {
+                    out.extend('0'..='9');
+                    out.extend('A'..='Z');
+                    out.extend('a'..='z');
+                }
+                "space" => out.extend([' ', '\t', '\n', '\r', '\x0b', '\x0c']),
+                "blank" => out.extend([' ', '\t']),
+                "punct" => out.extend("!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~".chars()),
+                other => return Err(format!("unsupported character class: [:{other}:]")),
             }
+            i += class_name.chars().count() + 4;
+            continue;
         }
 
         let current = parse_char(&chars, &mut i);
