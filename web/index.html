@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cli-tr — Character Translator, Deleter & Squeezer | @jmjlabs</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <div class="eyebrow">@jmjlabs // CLI Utilities (Rust + WebAssembly)</div>
+      <h1>cli-tr</h1>
+      <p class="subtitle">Expands ranges (<code>a-z</code>), escapes (<code>\n</code>, <code>\t</code>), and POSIX classes (<code>[:lower:]</code>, <code>[:upper:]</code>, <code>[:digit:]</code>) to translate, delete (<code>-d</code>), or squeeze (<code>-s</code>).</p>
+    </div>
+    <div id="wasmStatus" class="runtime-badge">Booting Rust WASM Runtime...</div>
+  </header>
+
+  <main class="grid-layout">
+    <section class="panel">
+      <div class="panel-title"><span>Character Sets &amp; Flags</span><span>POSIX tr</span></div>
+      <div class="preset-bar">
+        <button type="button" data-preset="upper">Uppercase</button>
+        <button type="button" data-preset="del">Delete Digits</button>
+        <button type="button" data-preset="squeeze">Squeeze Spaces</button>
+      </div>
+      <div class="inline-fields">
+        <div class="field-group">
+          <label for="set1">SET1</label>
+          <input id="set1" type="text" value="[:lower:]" />
+        </div>
+        <div class="field-group">
+          <label for="set2">SET2 (optional)</label>
+          <input id="set2" type="text" value="[:upper:]" />
+        </div>
+      </div>
+      <div class="field-group">
+        <div class="flags-row">
+          <label class="flag-chip"><input type="checkbox" id="flagD" /> -d delete</label>
+          <label class="flag-chip"><input type="checkbox" id="flagS" /> -s squeeze</label>
+        </div>
+      </div>
+      <div class="field-group">
+        <label for="inputText">stdin Content</label>
+        <textarea id="inputText" spellcheck="false">hello   123   world
+rust wasm demo!
+</textarea>
+      </div>
+      <button id="runBtn" type="button" class="btn-primary">Run cli-tr</button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><span>Output</span><span id="cmdBadge">cli-tr</span></div>
+      <div id="terminalOut" class="terminal-box">Waiting for Rust WASM runtime...</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Jinto Josan — Independent Solution Architect &amp; Systems Engineer</span>
+    <span><a href="https://github.com/jmjlabs/cli-tr">github.com/jmjlabs/cli-tr</a> &middot; <a href="https://jinto-josan.github.io">jinto-josan.github.io</a></span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

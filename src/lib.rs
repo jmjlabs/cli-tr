@@ -1,6 +1,9 @@
 use std::collections::{HashMap, HashSet};
 use std::io::{self, Read, Write};
 
+#[cfg(feature = "wasm")]
+pub mod wasm;
+
 /// Expands tr set syntax including ranges (a-z), escape sequences (\n, \t), and POSIX classes.
 pub fn expand_set(spec: &str) -> Result<Vec<char>, String> {
     let chars: Vec<char> = spec.chars().collect();
