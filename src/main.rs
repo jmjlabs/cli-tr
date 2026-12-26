@@ -40,11 +40,11 @@ fn main() -> ExitCode {
     let stdout = io::stdout();
     let mut writer = BufWriter::new(stdout.lock());
 
-    if let Err(err) = tr_stream(stdin.lock(), &mut writer, &mode) {
-        if err.kind() != io::ErrorKind::BrokenPipe {
-            eprintln!("cli-tr: {err}");
-            return ExitCode::FAILURE;
-        }
+    if let Err(err) = tr_stream(stdin.lock(), &mut writer, &mode)
+        && err.kind() != io::ErrorKind::BrokenPipe
+    {
+        eprintln!("cli-tr: {err}");
+        return ExitCode::FAILURE;
     }
     let _ = writer.flush();
     ExitCode::SUCCESS
